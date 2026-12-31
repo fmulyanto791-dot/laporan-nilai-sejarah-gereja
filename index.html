@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Ruang Nilai — Sejarah Gereja</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17251f;
+      --muted: #78827a;
+      --line: #e8ebe5;
+      --paper: #fff;
+      --canvas: #f5f6f2;
+      --green: #245c45;
+      --green-soft: #e8f1eb;
+      --gold: #c39042;
+      --red: #c8675c;
+      --shadow: 0 8px 26px rgb(22 39 29 / 5%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font-size: 14px; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 4; display: flex; width: 244px; flex-direction: column; padding: 28px 17px 18px; background: #fff; border-right: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 9px; margin-bottom: 39px; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; color: #fff; background: var(--green); }
+    .brand-mark svg { width: 19px; height: 19px; }
+    .brand-name { font-family: Georgia, serif; font-size: 19px; letter-spacing: -.5px; }
+    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-label { padding: 0 11px; margin: 0 0 10px; color: #9aa39c; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .nav { display: grid; gap: 5px; }
+    .nav-button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 0; border-radius: 9px; color: #69756e; background: transparent; text-align: left; transition: .18s ease; }
+    .nav-button:hover { color: var(--green); background: #f7f9f6; }
+    .nav-button.active { color: var(--green); background: var(--green-soft); font-weight: 650; }
+    .nav-button svg { width: 17px; height: 17px; flex: none; }
+    .sidebar-bottom { margin-top: auto; }
+    .subject-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfa; }
+    .subject-card small { color: var(--muted); font-size: 10px; }
+    .subject-card strong { display: block; margin-top: 5px; font-family: Georgia, serif; font-size: 15px; font-weight: 500; }
+    .teacher { display: flex; align-items: center; gap: 10px; padding: 17px 5px 0; }
+    .avatar { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: 50%; color: #355643; background: #e2eee5; font-size: 11px; font-weight: 700; }
+    .teacher strong { display: block; font-size: 12px; }
+    .teacher small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    main { width: calc(100% - 244px); min-width: 0; margin-left: 244px; padding: 31px clamp(22px, 4vw, 58px) 60px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 31px; }
+    .breadcrumb { color: var(--muted); font-size: 12px; }
+    .breadcrumb span { margin: 0 7px; color: #c2c8c0; }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .term-select, .icon-button, .primary-button, .secondary-button { min-height: 38px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+    .term-select { padding: 0 30px 0 12px; color: #526057; font-size: 12px; }
+    .icon-button { display: inline-grid; width: 38px; place-items: center; color: #67736a; }
+    .icon-button svg { width: 16px; }
+    .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border-color: var(--green); color: #fff; background: var(--green); font-size: 12px; font-weight: 600; transition: .18s ease; }
+    .primary-button:hover { border-color: #194733; background: #194733; }
+    .primary-button svg { width: 15px; }
+    .secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; color: #526057; font-size: 12px; }
+    .secondary-button:hover, .icon-button:hover { border-color: #ccd5cb; background: #fafbf9; }
+    .page-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 25px; }
+    .eyebrow { margin-bottom: 8px; color: var(--green); font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(29px, 3vw, 37px); font-weight: 400; letter-spacing: -1.1px; }
+    .page-description { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .heading-actions { display: flex; gap: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 17px; }
+    .stat-card, .panel { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); }
+    .stat-card { min-height: 114px; padding: 17px 18px; }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; color: #758079; font-size: 11px; }
+    .stat-icon { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 9px; color: var(--green); background: var(--green-soft); }
+    .stat-icon.gold { color: #a8762c; background: #f7f0e2; }
+    .stat-icon.red { color: #b65c51; background: #f8ece9; }
+    .stat-icon svg { width: 15px; }
+    .stat-value { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; font-size: 25px; font-weight: 650; letter-spacing: -.8px; }
+    .stat-note { color: #869087; font-size: 10px; font-weight: 450; letter-spacing: 0; }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(250px, .9fr); gap: 16px; }
+    .panel { min-width: 0; padding: 19px; }
+    .panel-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+    .panel-title { margin: 0; font-family: Georgia, serif; font-size: 18px; font-weight: 400; }
+    .panel-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .quiet-link { padding: 3px 0; border: 0; color: var(--green); background: none; font-size: 11px; font-weight: 650; }
+    .quiet-link:hover { text-decoration: underline; }
+    .chart-legend { display: flex; gap: 15px; color: var(--muted); font-size: 10px; }
+    .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .legend-dot.gold { background: #d3a452; }
+    .chart { position: relative; height: 210px; padding: 6px 6px 25px 31px; }
+    .chart-grid { position: absolute; inset: 5px 5px 28px 31px; display: flex; flex-direction: column; justify-content: space-between; }
+    .chart-grid div { width: 100%; border-top: 1px dashed #e9ede8; }
+    .y-labels { position: absolute; inset: 0 auto 28px 0; display: flex; flex-direction: column; justify-content: space-between; color: #9aa39c; font-size: 9px; }
+    .chart-bars { position: relative; display: flex; height: 100%; align-items: end; justify-content: space-around; gap: 9px; padding: 0 5px; }
+    .chart-column { display: flex; height: 100%; flex: 1; align-items: end; justify-content: center; gap: 5px; }
+    .bar { width: min(19px, 28%); min-height: 2px; border-radius: 4px 4px 0 0; background: #34775a; transition: height .3s ease; }
+    .bar.quiz { background: #d3a452; }
+    .chart-labels { position: absolute; right: 0; bottom: 1px; left: 31px; display: flex; justify-content: space-around; color: #8d978f; font-size: 9px; }
+    .attendance-summary { display: grid; grid-template-columns: 102px 1fr; align-items: center; gap: 17px; padding: 3px 0 16px; }
+    .donut { position: relative; display: grid; width: 100px; height: 100px; place-items: center; border-radius: 50%; background: conic-gradient(var(--green) 0 88%, #d7a24e 88% 95%, #dce5dc 95% 100%); }
+    .donut::after { position: absolute; width: 72px; height: 72px; border-radius: 50%; background: #fff; content: ""; }
+    .donut-center { position: relative; z-index: 1; text-align: center; }
+    .donut-center strong { display: block; font-size: 20px; }
+    .donut-center span { color: var(--muted); font-size: 9px; }
+    .att-legend { display: grid; gap: 11px; }
+    .att-legend div { display: flex; justify-content: space-between; gap: 10px; color: #68746c; font-size: 10px; }
+    .att-legend strong { color: var(--ink); font-size: 11px; }
+    .att-label { display: inline-flex; align-items: center; gap: 7px; }
+    .att-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .att-label i.gold { background: #d3a452; }
+    .att-label i.gray { background: #dce5dc; }
+    .attendance-foot { display: flex; justify-content: space-between; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .attendance-foot strong { color: var(--green); font-weight: 650; }
+    .table-panel { margin-top: 16px; padding: 0; overflow: hidden; }
+    .table-panel .panel-head { align-items: center; padding: 18px 19px 13px; margin: 0; }
+    .table-tools { display: flex; align-items: center; gap: 8px; }
+    .search { width: 180px; height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; outline: none; font-size: 11px; }
+    .search:focus, input:focus, select:focus { border-color: #88a894; outline: 2px solid #e8f1eb; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    th { padding: 11px 15px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #89938b; background: #fbfcfa; font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    td { padding: 12px 15px; border-bottom: 1px solid #f0f2ee; color: #46534a; font-size: 11px; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fcfdfa; }
+    .student-cell { display: flex; align-items: center; gap: 9px; }
+    .student-avatar { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 50%; color: #41634d; background: #edf3ee; font-size: 9px; font-weight: 700; }
+    .student-name { color: var(--ink); font-size: 11px; font-weight: 600; }
+    .student-id { margin-top: 2px; color: #929b93; font-size: 9px; }
+    .score-pill { display: inline-block; min-width: 35px; padding: 4px 7px; border-radius: 6px; color: var(--green); background: #edf4ee; text-align: center; font-size: 10px; font-weight: 650; }
+    .score-pill.low { color: #ac5a4f; background: #f8eeeb; }
+    .progress { width: 65px; height: 5px; overflow: hidden; border-radius: 99px; background: #edf0ec; }
+    .progress span { display: block; height: 100%; border-radius: inherit; background: #669678; }
+    .table-footer { display: flex; align-items: center; justify-content: space-between; padding: 12px 17px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .empty { padding: 27px; color: var(--muted); text-align: center; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .attendance-controls { display: flex; align-items: center; gap: 8px; }
+    .attendance-select, .date-input, .grade-input, .field-input { border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+    .date-input { height: 34px; padding: 0 8px; font-size: 11px; }
+    .attendance-select { padding: 6px 8px; font-size: 10px; }
+    .grade-input { width: 52px; padding: 5px 6px; text-align: center; font-size: 10px; }
+    .status { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 99px; font-size: 10px; }
+    .status::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ""; }
+    .status.hadir { color: #37714f; background: #edf5ef; }
+    .status.izin { color: #9d742f; background: #faf4e9; }
+    .status.sakit { color: #63748b; background: #eff2f7; }
+    .status.alpa { color: #b35d52; background: #f9eeeb; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 18px; background: rgb(18 29 23 / 38%); }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(420px, 100%); padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 20px 70px rgb(0 0 0 / 16%); }
+    .modal h2 { margin: 0; font-family: Georgia, serif; font-size: 22px; font-weight: 400; }
+    .modal p { margin: 7px 0 18px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .form-grid { display: grid; gap: 12px; }
+    .form-field label { display: block; margin-bottom: 6px; color: #59665d; font-size: 11px; font-weight: 600; }
+    .field-input { width: 100%; height: 38px; padding: 0 10px; font-size: 12px; }
+    .modal-actions { display: flex; justify-content: end; gap: 8px; margin-top: 20px; }
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 12; padding: 11px 15px; border-radius: 9px; color: white; background: #244e3a; box-shadow: var(--shadow); font-size: 12px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .mobile-menu { display: none; }
+
+    @media (max-width: 1050px) {
+      .sidebar { width: 214px; }
+      main { width: calc(100% - 214px); margin-left: 214px; padding-right: 26px; padding-left: 26px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .content-grid { grid-template-columns: minmax(0, 1.3fr) minmax(230px, .9fr); }
+    }
+    @media (max-width: 760px) {
+      .sidebar { width: 62px; align-items: center; padding: 18px 8px; }
+      .brand { padding: 0; margin-bottom: 32px; }
+      .brand-copy, .nav-label, .nav-button span, .subject-card, .teacher-copy { display: none; }
+      .nav { width: 100%; }
+      .nav-button { justify-content: center; padding: 12px 0; }
+      .teacher { padding: 16px 0 0; }
+      main { width: calc(100% - 62px); margin-left: 62px; padding: 22px 18px 45px; }
+      .topbar { align-items: start; margin-bottom: 24px; }
+      .top-actions .term-select { max-width: 143px; }
+      .page-heading { align-items: start; flex-direction: column; }
+      .content-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .topbar { gap: 8px; }
+      .top-actions { gap: 5px; }
+      .top-actions .term-select { width: 116px; padding-left: 7px; font-size: 10px; }
+      .top-actions .icon-button { display: none; }
+      .top-actions .primary-button { min-height: 34px; padding: 0 9px; font-size: 10px; }
+      .stats { gap: 9px; }
+      .stat-card { min-height: 99px; padding: 12px; }
+      .stat-value { font-size: 22px; }
+      .heading-actions { width: 100%; }
+      .heading-actions button { flex: 1; }
+      .table-panel .panel-head { align-items: start; flex-direction: column; }
+      .table-tools { width: 100%; }
+      .search { min-width: 0; flex: 1; }
+      .attendance-summary { grid-template-columns: 90px 1fr; gap: 12px; }
+      .donut { width: 88px; height: 88px; }
+      .donut::after { width: 64px; height: 64px; }
+    }
+    @media print {
+      .sidebar, .topbar, .heading-actions, .table-tools, .quiet-link { display: none !important; }
+      main { width: 100%; margin: 0; padding: 0; }
+      body { background: white; }
+      .panel, .stat-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 9h12M7 21h10"/><path d="M7 9 3.5 15h7L7 9Zm10 0-3.5 6h7L17 9Z"/></svg>
+        </div>
+        <div class="brand-copy"><div class="brand-name">Ruang Nilai</div><div class="brand-sub">Catatan pembelajaran</div></div>
+      </div>
+      <div class="nav-label">Ruang kelas</div>
+      <nav class="nav" aria-label="Navigasi utama">
+        <button class="nav-button active" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg><span>Ringkasan</span></button>
+        <button class="nav-button" data-view="grades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"/><path d="M8 3v6h6M8 14h8M8 17h5M13 3h6v6"/></svg><span>Nilai</span></button>
+        <button class="nav-button" data-view="attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2.2 2L16 12"/></svg><span>Absensi</span></button>
+        <button class="nav-button" data-view="students"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Data siswa</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="subject-card"><small>MATA PELAJARAN AKTIF</small><strong>Sejarah Gereja</strong></div>
+        <div class="teacher"><div class="avatar">GU</div><div class="teacher-copy"><strong>Guru Pengampu</strong><small>Pengelola kelas</small></div></div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div class="breadcrumb">Kelas XI A <span>/</span> <strong>Sejarah Gereja</strong></div>
+        <div class="top-actions">
+          <select class="term-select" aria-label="Semester"><option>Semester Ganjil 2025/26</option><option>Semester Genap 2025/26</option></select>
+          <button class="icon-button" id="printButton" aria-label="Cetak laporan" title="Cetak laporan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg></button>
+          <button class="primary-button" id="quickAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Tambah siswa</button>
+        </div>
+      </div>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">Ruang kelas · XI A</div><h1>Selamat pagi, Guru.</h1><p class="page-description">Pantau perkembangan belajar dan kehadiran kelasmu di sini.</p></div>
+          <div class="heading-actions"><button class="secondary-button" id="overviewExport">Unduh laporan CSV</button></div>
+        </div>
+        <div class="stats">
+          <article class="stat-card"><div class="stat-top"><span>Total siswa</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/></svg></span></div><div class="stat-value" id="totalStudents">0</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Rata-rata nilai</span><span class="stat-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 17 6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg></span></div><div class="stat-value"><span id="averageGrade">0</span><span class="stat-note">dari 100</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Kehadiran bulan ini</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12.5 10.5 15 16 9.5"/><circle cx="12" cy="12" r="9"/></svg></span></div><div class="stat-value"><span id="attendanceRate">0%</span><span class="stat-note">rata-rata kelas</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Perlu remedial</span><span class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01"/><path d="m10.3 3.8-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.2l-8-14a2 2 0 0 0-3.4 0Z"/></svg></span></div><div class="stat-value" id="remedialCount">0</div></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-head"><div><h2 class="panel-title">Perkembangan nilai</h2><p class="panel-subtitle">Rata-rata kelas berdasarkan jenis penilaian</p></div><div class="chart-legend"><span><i class="legend-dot"></i>Ulangan</span><span><i class="legend-dot gold"></i>Kuis</span></div></div>
+            <div class="chart" id="gradeChart" aria-label="Grafik rata-rata nilai"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><h2 class="panel-title">Kehadiran kelas</h2><p class="panel-subtitle">Rekap catatan absensi</p></div></div>
+            <div class="attendance-summary"><div class="donut" id="attendanceDonut"><div class="donut-center"><strong id="donutRate">0%</strong><span>Hadir</span></div></div><div class="att-legend" id="attendanceLegend"></div></div>
+            <div class="attendance-foot"><span>Catatan bulan ini</span><strong id="attendanceDays">0 hari belajar</strong></div>
+          </section>
+        </div>
+        <section class="panel table-panel">
+          <div class="panel-head"><div><h2 class="panel-title">Ringkasan siswa</h2><p class="panel-subtitle">Nilai akhir sementara dan kehadiran kelas</p></div><button class="quiet-link" data-goto="grades">Lihat semua nilai →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Siswa</th><th>Rata-rata nilai</th><th>Kehadiran</th><th>Status</th></tr></thead><tbody id="overviewTable"></tbody></table></div>
+          <div class="table-footer"><span id="overviewFooter"></span><span>KKM <strong>75</strong></span></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-grades">
+        <div class="page-heading"><div><div class="eyebrow">Penilaian · XI A</div><h1>Daftar nilai</h1><p class="page-description">Catat ulangan harian per bab, kuis, dan nilai remedial.</p></div><div class="heading-actions"><button class="secondary-button" id="gradesExport">Unduh CSV</button><button class="primary-button" id="addAssessment">+ Tambah penilaian</button></div></div>
+        <section class="panel table-panel">
+          <div class="panel-head"><div><h2 class="panel-title">Nilai siswa</h2><p class="panel-subtitle">Klik nilai untuk mengubahnya · nilai kosong belum dinilai</p></div><div class="table-tools"><input id="gradeSearch" class="search" type="search" placeholder="Cari nama siswa..." aria-label="Cari siswa"></div></div>
+          <div class="table-wrap"><table><thead id="gradeHead"></thead><tbody id="gradeBody"></tbody></table></div>
+          <div class="table-footer"><span id="gradeFooter"></span><span>KKM <strong>75</strong></span></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-attendance">
+        <div class="page-heading"><div><div class="eyebrow">Kehadiran · XI A</div><h1>Absensi kelas</h1><p class="page-description">Ubah status kehadiran siswa untuk tanggal yang dipilih.</p></div><div class="heading-actions"><button class="secondary-button" id="attendanceExport">Unduh CSV</button></div></div>
+        <section class="panel table-panel">
+          <div class="panel-head"><div><h2 class="panel-title">Daftar kehadiran</h2><p class="panel-subtitle">Perubahan tersimpan otomatis di perangkat ini.</p></div><div class="attendance-controls"><input class="date-input" id="attendanceDate" type="date" aria-label="Tanggal absensi"><select class="attendance-select" id="attendanceFilter" aria-label="Filter kehadiran"><option value="all">Semua status</option><option value="Hadir">Hadir</option><option value="Izin">Izin</option><option value="Sakit">Sakit</option><option value="Alpa">Alpa</option></select></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Siswa</th><th>Status kehadiran</th><th>Catatan</th></tr></thead><tbody id="attendanceBody"></tbody></table></div>
+          <div class="table-footer"><span id="attendanceFooter"></span><span>Hadir, izin, sakit, alpa</span></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-students">
+        <div class="page-heading"><div><div class="eyebrow">Ruang kelas · XI A</div><h1>Data siswa</h1><p class="page-description">Kelola daftar siswa pada mata pelajaran Sejarah Gereja.</p></div><div class="heading-actions"><button class="primary-button" data-open-student>+ Tambah siswa</button></div></div>
+        <section class="panel table-panel">
+          <div class="panel-head"><div><h2 class="panel-title">Siswa terdaftar</h2><p class="panel-subtitle">Data tersimpan otomatis di perangkat ini.</p></div><div class="table-tools"><input id="studentSearch" class="search" type="search" placeholder="Cari nama siswa..." aria-label="Cari siswa"></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Siswa</th><th>Rata-rata nilai</th><th>Kehadiran</th><th>Aksi</th></tr></thead><tbody id="studentBody"></tbody></table></div>
+          <div class="table-footer"><span id="studentFooter"></span><span>XI A · Sejarah Gereja</span></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Tambah siswa</h2>
+      <p id="modalDescription">Masukkan informasi siswa untuk kelas ini.</p>
+      <form id="modalForm"><div class="form-grid" id="modalFields"></div><div class="modal-actions"><button class="secondary-button" type="button" id="cancelModal">Batal</button><button class="primary-button" type="submit" id="modalSubmit">Simpan</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "ruang-nilai-sejarah-gereja-v1";
+      const day = new Date();
+      const today = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+      const seed = {
+        assessments: [
+          { id: "uh1", name: "Ulangan Bab I", type: "Ulangan Harian" },
+          { id: "quiz1", name: "Kuis 1", type: "Kuis" },
+          { id: "uh2", name: "Ulangan Bab II", type: "Ulangan Harian" },
+          { id: "quiz2", name: "Kuis 2", type: "Kuis" },
+          { id: "uh3", name: "Ulangan Bab III", type: "Ulangan Harian" },
+          { id: "remedial1", name: "Remedial Bab I", type: "Remedial" }
+        ],
+        students: [
+          { id: "24001", name: "Aditya Pratama", scores: { uh1: 88, quiz1: 92, uh2: 81, quiz2: 86, uh3: 89, remedial1: 82 } },
+          { id: "24002", name: "Aurelia Natalia", scores: { uh1: 94, quiz1: 90, uh2: 96, quiz2: 93, uh3: 91, remedial1: null } },
+          { id: "24003", name: "Benediktus Kurniawan", scores: { uh1: 72, quiz1: 78, uh2: 69, quiz2: 74, uh3: 77, remedial1: 80 } },
+          { id: "24004", name: "Cecilia Maharani", scores: { uh1: 85, quiz1: 89, uh2: 87, quiz2: 91, uh3: 84, remedial1: null } },
+          { id: "24005", name: "Daniel Setiawan", scores: { uh1: 78, quiz1: 82, uh2: 75, quiz2: 79, uh3: 81, remedial1: null } },
+          { id: "24006", name: "Elisabeth Putri", scores: { uh1: 91, quiz1: 95, uh2: 89, quiz2: 94, uh3: 92, remedial1: null } },
+          { id: "24007", name: "Fransiskus Adi", scores: { uh1: 66, quiz1: 71, uh2: 73, quiz2: 68, uh3: 70, remedial1: 78 } },
+          { id: "24008", name: "Gabriella Sari", scores: { uh1: 83, quiz1: 87, uh2: 85, quiz2: 88, uh3: 86, remedial1: null } },
+          { id: "24009", name: "Ignatius Yohanes", scores: { uh1: 76, quiz1: 80, uh2: 78, quiz2: 82, uh3: 79, remedial1: null } },
+          { id: "24010", name: "Maria Theresia", scores: { uh1: 96, quiz1: 94, uh2: 97, quiz2: 96, uh3: 95, remedial1: null } }
+        ],
+        attendance: {
+          [today]: { "24001": "Hadir", "24002": "Hadir", "24003": "Izin", "24004": "Hadir", "24005": "Hadir", "24006": "Hadir", "24007": "Sakit", "24008": "Hadir", "24009": "Hadir", "24010": "Hadir" }
+        },
+        notes: {}
+      };
+      let data;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        data = saved ? JSON.parse(saved) : seed;
+      } catch {
+        data = seed;
+      }
+      data.assessments ||= seed.assessments;
+      data.students ||= seed.students;
+      data.attendance ||= {};
+      data.notes ||= {};
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+      const initials = (name) => name.split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase();
+      const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      const scoresFor = (student) => data.assessments.map((assessment) => student.scores?.[assessment.id]).filter((score) => Number.isFinite(score));
+      const average = (student) => {
+        const scores = scoresFor(student);
+        return scores.length ? Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length) : null;
+      };
+      const attendanceFor = (student) => {
+        const records = Object.values(data.attendance).map((record) => record?.[student.id]).filter(Boolean);
+        if (!records.length) return 100;
+        return Math.round((records.filter((status) => status === "Hadir").length / records.length) * 100);
+      };
+      const toast = (message) => {
+        const el = $("#toast");
+        el.textContent = message;
+        el.classList.add("show");
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(() => el.classList.remove("show"), 2400);
+      };
+      const statusBadge = (status) => `<span class="status ${status.toLowerCase()}">${esc(status)}</span>`;
+      const studentCell = (student) => `<div class="student-cell"><span class="student-avatar">${esc(initials(student.name))}</span><div><div class="student-name">${esc(student.name)}</div><div class="student-id">NIS ${esc(student.id)}</div></div></div>`;
+
+      function showView(name) {
+        $$(".view").forEach((view) => view.classList.toggle("active", view.id === `view-${name}`));
+        $$(".nav-button").forEach((button) => button.classList.toggle("active", button.dataset.view === name));
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderOverview() {
+        const averages = data.students.map(average).filter(Number.isFinite);
+        const avg = averages.length ? Math.round(averages.reduce((sum, score) => sum + score, 0) / averages.length) : 0;
+        const remedial = data.students.filter((student) => {
+          const recent = data.assessments.filter((assessment) => assessment.type === "Ulangan Harian").map((assessment) => student.scores?.[assessment.id]).filter(Number.isFinite);
+          return recent.some((score) => score < 75);
+        }).length;
+        $("#totalStudents").textContent = data.students.length;
+        $("#averageGrade").textContent = avg;
+        $("#remedialCount").textContent = remedial;
+        const records = Object.values(data.attendance).flatMap((record) => Object.values(record || {}));
+        const counts = { Hadir: 0, Izin: 0, Sakit: 0, Alpa: 0 };
+        records.forEach((status) => { if (counts[status] !== undefined) counts[status] += 1; });
+        const totalAttendance = Object.values(counts).reduce((sum, value) => sum + value, 0);
+        const rate = totalAttendance ? Math.round((counts.Hadir / totalAttendance) * 100) : 0;
+        $("#attendanceRate").textContent = `${rate}%`;
+        $("#donutRate").textContent = `${rate}%`;
+        const absentRate = totalAttendance ? (counts.Hadir / totalAttendance) * 100 : 0;
+        const izinEnd = absentRate + (totalAttendance ? counts.Izin / totalAttendance * 100 : 0);
+        const sickEnd = izinEnd + (totalAttendance ? counts.Sakit / totalAttendance * 100 : 0);
+        $("#attendanceDonut").style.background = `conic-gradient(var(--green) 0 ${absentRate}%, #d3a452 ${absentRate}% ${izinEnd}%, #8190a3 ${izinEnd}% ${sickEnd}%, #df8c7d ${sickEnd}% 100%)`;
+        $("#attendanceLegend").innerHTML = ["Hadir", "Izin", "Sakit", "Alpa"].map((status, index) => {
+          const colors = ["", "gold", "gray", "gray"];
+          return `<div><span class="att-label"><i class="${colors[index]}"></i>${status}</span><strong>${counts[status]}</strong></div>`;
+        }).join("");
+        $("#attendanceDays").textContent = `${Object.keys(data.attendance).length} hari belajar`;
+        const allAssessments = data.assessments.filter((item) => item.type !== "Remedial");
+        const chartColumns = allAssessments.map((assessment) => {
+          const values = data.students.map((student) => student.scores?.[assessment.id]).filter(Number.isFinite);
+          const score = values.length ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length) : 0;
+          return { label: assessment.name.replace("Ulangan ", "").replace("Kuis ", "K"), score, type: assessment.type };
+        }).slice(0, 6);
+        $("#gradeChart").innerHTML = `<div class="y-labels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><div class="chart-grid"><div></div><div></div><div></div><div></div><div></div></div><div class="chart-bars">${chartColumns.map((item) => `<div class="chart-column" title="${esc(item.label)}: ${item.score}"><span class="bar ${item.type === "Kuis" ? "quiz" : ""}" style="height:${item.score}%"></span></div>`).join("")}</div><div class="chart-labels">${chartColumns.map((item) => `<span>${esc(item.label)}</span>`).join("")}</div>`;
+        const recent = [...data.students].sort((a, b) => (average(b) ?? 0) - (average(a) ?? 0)).slice(0, 5);
+        $("#overviewTable").innerHTML = recent.length ? recent.map((student) => {
+          const score = average(student);
+          return `<tr><td>${studentCell(student)}</td><td><span class="score-pill ${(score ?? 0) < 75 ? "low" : ""}">${score ?? "—"}</span></td><td><div style="display:flex;align-items:center;gap:8px"><div class="progress"><span style="width:${attendanceFor(student)}%"></span></div><span>${attendanceFor(student)}%</span></div></td><td>${score === null ? "Belum dinilai" : score < 75 ? '<span style="color:#b35d52">Perlu perhatian</span>' : '<span style="color:#477455">Baik</span>'}</td></tr>`;
+        }).join("") : `<tr><td colspan="4" class="empty">Belum ada data siswa.</td></tr>`;
+        $("#overviewFooter").textContent = `Menampilkan ${recent.length} dari ${data.students.length} siswa`;
+      }
+
+      function renderGrades() {
+        $("#gradeHead").innerHTML = `<tr><th>Siswa</th>${data.assessments.map((item) => `<th>${esc(item.name)}<br><span style="font-size:8px;font-weight:500;letter-spacing:0;text-transform:none">${esc(item.type)}</span></th>`).join("")}<th>Rata-rata</th></tr>`;
+        const query = ($("#gradeSearch")?.value || "").trim().toLowerCase();
+        const students = data.students.filter((student) => student.name.toLowerCase().includes(query) || student.id.toLowerCase().includes(query));
+        $("#gradeBody").innerHTML = students.length ? students.map((student) => `<tr><td>${studentCell(student)}</td>${data.assessments.map((item) => {
+          const score = student.scores?.[item.id];
+          return `<td><input class="grade-input" type="number" min="0" max="100" step="1" value="${Number.isFinite(score) ? score : ""}" placeholder="—" aria-label="${esc(item.name)} untuk ${esc(student.name)}" data-score-student="${esc(student.id)}" data-score-assessment="${esc(item.id)}"></td>`;
+        }).join("")}<td><span class="score-pill ${(average(student) ?? 0) < 75 ? "low" : ""}">${average(student) ?? "—"}</span></td></tr>`).join("") : `<tr><td colspan="${data.assessments.length + 2}" class="empty">Tidak ada siswa yang cocok.</td></tr>`;
+        $("#gradeFooter").textContent = `Menampilkan ${students.length} dari ${data.students.length} siswa · ${data.assessments.length} penilaian`;
+      }
+
+      function renderAttendance() {
+        const date = $("#attendanceDate").value || today;
+        const filter = $("#attendanceFilter").value;
+        const records = data.attendance[date] || {};
+        const students = data.students.filter((student) => !filter || filter === "all" || (records[student.id] || "Hadir") === filter);
+        $("#attendanceBody").innerHTML = students.length ? students.map((student) => {
+          const status = records[student.id] || "Hadir";
+          return `<tr><td>${studentCell(student)}</td><td><select class="attendance-select status-change" data-att-student="${esc(student.id)}" aria-label="Status kehadiran ${esc(student.name)}"><option ${status === "Hadir" ? "selected" : ""}>Hadir</option><option ${status === "Izin" ? "selected" : ""}>Izin</option><option ${status === "Sakit" ? "selected" : ""}>Sakit</option><option ${status === "Alpa" ? "selected" : ""}>Alpa</option></select> ${statusBadge(status)}</td><td><input class="field-input attendance-note" style="height:30px;padding:0 8px;font-size:10px" placeholder="Tambahkan catatan..." value="${esc(data.notes[`${date}:${student.id}`] || "")}" data-note-student="${esc(student.id)}" aria-label="Catatan ${esc(student.name)}"></td></tr>`;
+        }).join("") : `<tr><td colspan="3" class="empty">Tidak ada siswa dengan status ini.</td></tr>`;
+        $("#attendanceFooter").textContent = `${students.length} siswa ditampilkan · tanggal ${new Date(`${date}T00:00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}`;
+      }
+
+      function renderStudents() {
+        const query = ($("#studentSearch")?.value || "").trim().toLowerCase();
+        const students = data.students.filter((student) => student.name.toLowerCase().includes(query) || student.id.toLowerCase().includes(query));
+        $("#studentBody").innerHTML = students.length ? students.map((student) => `<tr><td>${studentCell(student)}</td><td><span class="score-pill ${(average(student) ?? 0) < 75 ? "low" : ""}">${average(student) ?? "—"}</span></td><td>${attendanceFor(student)}%</td><td><button class="quiet-link delete-student" data-delete-student="${esc(student.id)}" aria-label="Hapus ${esc(student.name)}">Hapus</button></td></tr>`).join("") : `<tr><td colspan="4" class="empty">Tidak ada siswa yang cocok.</td></tr>`;
+        $("#studentFooter").textContent = `Menampilkan ${students.length} dari ${data.students.length} siswa`;
+      }
+
+      function render() {
+        renderOverview();
+        renderGrades();
+        renderAttendance();
+        renderStudents();
+      }
+
+      const modal = $("#modalBackdrop");
+      function openStudentModal() {
+        $("#modalTitle").textContent = "Tambah siswa";
+        $("#modalDescription").textContent = "Masukkan informasi siswa untuk kelas ini.";
+        $("#modalSubmit").textContent = "Tambah siswa";
+        $("#modalFields").innerHTML = `<div class="form-field"><label for="studentName">Nama lengkap</label><input class="field-input" id="studentName" name="name" required maxlength="80" placeholder="Nama siswa"></div><div class="form-field"><label for="studentId">Nomor induk siswa</label><input class="field-input" id="studentId" name="id" required maxlength="20" placeholder="Contoh: 24011"></div>`;
+        modal.classList.add("open");
+        $("#studentName").focus();
+      }
+      function openAssessmentModal() {
+        $("#modalTitle").textContent = "Tambah penilaian";
+        $("#modalDescription").textContent = "Buat kolom nilai baru untuk ulangan per bab, kuis, atau remedial.";
+        $("#modalSubmit").textContent = "Tambah penilaian";
+        $("#modalFields").innerHTML = `<div class="form-field"><label for="assessmentName">Nama penilaian</label><input class="field-input" id="assessmentName" name="name" required maxlength="45" placeholder="Contoh: Ulangan Bab IV"></div><div class="form-field"><label for="assessmentType">Jenis penilaian</label><select class="field-input" id="assessmentType" name="type"><option>Ulangan Harian</option><option>Kuis</option><option>Remedial</option></select></div>`;
+        modal.classList.add("open");
+        $("#assessmentName").focus();
+      }
+      function closeModal() { modal.classList.remove("open"); }
+      $("#cancelModal").addEventListener("click", closeModal);
+      modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+      $("#modalForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        if (formData.has("name") && formData.has("id")) {
+          const name = String(formData.get("name")).trim();
+          const id = String(formData.get("id")).trim();
+          if (data.students.some((student) => student.id.toLowerCase() === id.toLowerCase())) {
+            $("#studentId").setCustomValidity("Nomor induk sudah digunakan.");
+            $("#studentId").reportValidity();
+            return;
+          }
+          data.students.push({ id, name, scores: {} });
+          toast("Siswa berhasil ditambahkan.");
+        } else {
+          const name = String(formData.get("name")).trim();
+          const type = String(formData.get("type"));
+          const id = `assessment-${Date.now()}`;
+          data.assessments.push({ id, name, type });
+          toast("Kolom penilaian berhasil ditambahkan.");
+        }
+        save();
+        closeModal();
+        render();
+      });
+
+      function csvCell(value) { return `"${String(value ?? "").replace(/"/g, '""')}"`; }
+      function downloadCsv(filename, rows) {
+        const blob = new Blob(["\uFEFF" + rows.map((row) => row.map(csvCell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(link.href);
+        toast("Laporan CSV berhasil diunduh.");
+      }
+      function exportGrades() {
+        const header = ["NIS", "Nama", ...data.assessments.map((item) => item.name), "Rata-rata", "Kehadiran (%)"];
+        const rows = data.students.map((student) => [student.id, student.name, ...data.assessments.map((item) => student.scores?.[item.id] ?? ""), average(student) ?? "", attendanceFor(student)]);
+        downloadCsv("laporan-nilai-sejarah-gereja.csv", [header, ...rows]);
+      }
+      function exportAttendance() {
+        const date = $("#attendanceDate").value || today;
+        const records = data.attendance[date] || {};
+        downloadCsv(`absensi-sejarah-gereja-${date}.csv`, [["Tanggal", "NIS", "Nama", "Status", "Catatan"], ...data.students.map((student) => [date, student.id, student.name, records[student.id] || "Hadir", data.notes[`${date}:${student.id}`] || ""])]);
+      }
+
+      $$(".nav-button").forEach((button) => button.addEventListener("click", () => showView(button.dataset.view)));
+      $$("[data-goto]").forEach((button) => button.addEventListener("click", () => showView(button.dataset.goto)));
+      $$("[data-open-student]").forEach((button) => button.addEventListener("click", openStudentModal));
+      $("#quickAdd").addEventListener("click", openStudentModal);
+      $("#addAssessment").addEventListener("click", openAssessmentModal);
+      $("#printButton").addEventListener("click", () => window.print());
+      $("#overviewExport").addEventListener("click", exportGrades);
+      $("#gradesExport").addEventListener("click", exportGrades);
+      $("#attendanceExport").addEventListener("click", exportAttendance);
+      $("#gradeSearch").addEventListener("input", renderGrades);
+      $("#studentSearch").addEventListener("input", renderStudents);
+      $("#attendanceDate").value = today;
+      $("#attendanceDate").addEventListener("change", renderAttendance);
+      $("#attendanceFilter").addEventListener("change", renderAttendance);
+
+      document.addEventListener("change", (event) => {
+        const target = event.target;
+        if (target.matches(".grade-input")) {
+          const student = data.students.find((item) => item.id === target.dataset.scoreStudent);
+          if (!student) return;
+          const value = target.value === "" ? null : Number(target.value);
+          if (value !== null && (!Number.isFinite(value) || value < 0 || value > 100)) {
+            target.value = student.scores?.[target.dataset.scoreAssessment] ?? "";
+            toast("Nilai harus antara 0 dan 100.");
+            return;
+          }
+          student.scores ||= {};
+          student.scores[target.dataset.scoreAssessment] = value;
+          save();
+          render();
+          const updated = $(`[data-score-student="${CSS.escape(student.id)}"][data-score-assessment="${CSS.escape(target.dataset.scoreAssessment)}"]`);
+          updated?.focus();
+          toast("Nilai berhasil disimpan.");
+        }
+        if (target.matches(".status-change")) {
+          const date = $("#attendanceDate").value || today;
+          data.attendance[date] ||= {};
+          data.attendance[date][target.dataset.attStudent] = target.value;
+          save();
+          render();
+          toast("Absensi berhasil disimpan.");
+        }
+      });
+      document.addEventListener("input", (event) => {
+        const target = event.target;
+        if (target.matches(".attendance-note")) {
+          const date = $("#attendanceDate").value || today;
+          data.notes[`${date}:${target.dataset.noteStudent}`] = target.value;
+          save();
+        }
+      });
+      document.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-delete-student]");
+        if (!button) return;
+        const student = data.students.find((item) => item.id === button.dataset.deleteStudent);
+        if (!student || !window.confirm(`Hapus ${student.name} dari daftar siswa?`)) return;
+        data.students = data.students.filter((item) => item.id !== student.id);
+        Object.values(data.attendance).forEach((record) => { delete record[student.id]; });
+        Object.keys(data.notes).forEach((key) => { if (key.endsWith(`:${student.id}`)) delete data.notes[key]; });
+        save();
+        render();
+        toast("Siswa berhasil dihapus.");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
